@@ -303,6 +303,9 @@
                             <span class="tag">Responsive Design</span>
                             <span class="tag">LINE Integration</span>
                         </div>
+                        <div class="admin-demo-area">
+                            <button class="btn-admin-demo" onclick="openAdminGallery('moreway', event)" data-en="View CMS Demo" data-zh="查看後台展示">View CMS Demo</button>
+                        </div>
                     </div>
                 </div>
 
@@ -391,6 +394,9 @@
                             <span class="tag">E-commerce</span>
                             <span class="tag">Responsive Design</span>
                         </div>
+                        <div class="admin-demo-area">
+                            <button class="btn-admin-demo" onclick="openAdminGallery('flooring', event)" data-en="View CMS Demo" data-zh="查看後台展示">View CMS Demo</button>
+                        </div>
                     </div>
                 </div>
 
@@ -412,6 +418,9 @@
                             <span class="tag">HTML/CSS/JS</span>
                             <span class="tag">Online Ordering</span>
                             <span class="tag">Menu Display</span>
+                        </div>
+                        <div class="admin-demo-area">
+                            <button class="btn-admin-demo" onclick="openAdminGallery('bakery', event)" data-en="View CMS Demo" data-zh="查看後台展示">View CMS Demo</button>
                         </div>
                     </div>
                 </div>
@@ -702,6 +711,17 @@
                 <a href="#contact" class="btn btn-primary" onclick="closeServiceModal()" data-en="Contact Mark" data-zh="聯絡 Mark">Contact Mark</a>
             </div>
         </div>
+    </div>
+
+    <!-- Admin Gallery Lightbox -->
+    <div id="adminLightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Admin Screenshot">
+            <div class="lightbox-counter">Image 1 of 1</div>
+        </div>
+        <button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
     </div>
 
     <!-- Footer -->

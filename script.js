@@ -960,3 +960,142 @@ function updateModalContent() {
         }
     }
 } 
+
+// Admin Gallery Lightbox Logic
+let currentProjectScreenshots = [];
+let currentScreenshotIndex = 0;
+
+const projectScreenshots = {
+    'flooring': [
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.00.24 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.00.42 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.00.55 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.01.07 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.01.17 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.01.32 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.01.52 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.02.08 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.02.13 AM.png',
+        'porfolio/flooring/Screenshot 2026-01-16 at 11.02.33 AM.png'
+    ],
+    'bakery': [
+        'porfolio/bakery/Screenshot 2026-01-16 at 11.11.00 AM.png',
+        'porfolio/bakery/Screenshot 2026-01-16 at 11.11.15 AM.png',
+        'porfolio/bakery/Screenshot 2026-01-16 at 11.11.31 AM.png',
+        'porfolio/bakery/Screenshot 2026-01-16 at 11.11.36 AM.png',
+        'porfolio/bakery/Screenshot 2026-01-16 at 11.11.42 AM.png'
+    ],
+    'moreway': [
+        'porfolio/moreway/Screenshot 2026-01-16 at 11.12.34 AM.png',
+        'porfolio/moreway/Screenshot 2026-01-16 at 11.12.47 AM.png',
+        'porfolio/moreway/Screenshot 2026-01-16 at 11.13.10 AM.png',
+        'porfolio/moreway/Screenshot 2026-01-16 at 11.13.22 AM.png',
+        'porfolio/moreway/Screenshot 2026-01-16 at 11.13.35 AM.png',
+        'porfolio/moreway/Screenshot 2026-01-16 at 11.13.46 AM.png'
+    ]
+};
+
+function openAdminGallery(projectId, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    
+    currentProjectScreenshots = projectScreenshots[projectId] || [];
+    if (currentProjectScreenshots.length === 0) return;
+    
+    currentScreenshotIndex = 0;
+    updateLightboxImage();
+    
+    const lightbox = document.getElementById('adminLightbox');
+    if (lightbox) {
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Show/hide navigation arrows based on image count
+        const prevBtn = lightbox.querySelector('.lightbox-prev');
+        const nextBtn = lightbox.querySelector('.lightbox-next');
+        if (currentProjectScreenshots.length <= 1) {
+            if (prevBtn) prevBtn.style.display = 'none';
+            if (nextBtn) nextBtn.style.display = 'none';
+        } else {
+            if (prevBtn) prevBtn.style.display = 'flex';
+            if (nextBtn) nextBtn.style.display = 'flex';
+        }
+    }
+}
+
+function updateLightboxImage() {
+    const img = document.getElementById('lightboxImage');
+    const counter = document.querySelector('.lightbox-counter');
+    
+    if (img) {
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src = currentProjectScreenshots[currentScreenshotIndex];
+            img.style.opacity = '1';
+            if (counter) counter.textContent = `Image ${currentScreenshotIndex + 1} of ${currentProjectScreenshots.length}`;
+        }, 150);
+    }
+}
+
+function nextScreenshot() {
+    if (currentProjectScreenshots.length > 0) {
+        currentScreenshotIndex = (currentScreenshotIndex + 1) % currentProjectScreenshots.length;
+        updateLightboxImage();
+    }
+}
+
+function prevScreenshot() {
+    if (currentProjectScreenshots.length > 0) {
+        currentScreenshotIndex = (currentScreenshotIndex - 1 + currentProjectScreenshots.length) % currentProjectScreenshots.length;
+        updateLightboxImage();
+    }
+}
+
+function closeLightbox() {
+    const lightbox = document.getElementById('adminLightbox');
+    if (lightbox) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Event Listeners for Lightbox
+document.addEventListener('DOMContentLoaded', () => {
+    const lightbox = document.getElementById('adminLightbox');
+    if (!lightbox) return;
+    
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    const prevBtn = lightbox.querySelector('.lightbox-prev');
+    const nextBtn = lightbox.querySelector('.lightbox-next');
+    
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            prevScreenshot();
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nextScreenshot();
+        });
+    }
+    
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+            closeLightbox();
+        }
+    });
+    
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextScreenshot();
+        if (e.key === 'ArrowLeft') prevScreenshot();
+    });
+});
