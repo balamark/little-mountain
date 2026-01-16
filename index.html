@@ -4,9 +4,1996 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Little Mountain Studio - Professional Software Engineering Services</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Optimized Google Fonts loading -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" media="print" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
+
+    <!-- Inline critical CSS -->
+    <style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary-color: #10b981;
+    --accent-color: #f59e0b;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-light: #9ca3af;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    --gradient-secondary: linear-gradient(135deg, var(--secondary-color), #059669);
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo h2 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-logo .tagline {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.language-toggle {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.language-toggle:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    width: 400px;
+    max-width: 100%;
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border-color);
+    animation: dashboardFloat 6s ease-in-out infinite;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h4 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.dashboard-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.status-dot.active {
+    background: #10b981;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--bg-secondary);
+    padding: 20px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon i {
+    color: white;
+    font-size: 1.1rem;
+}
+
+.stat-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.stat-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.stat-trend.positive {
+    color: #10b981;
+}
+
+.stat-trend.negative {
+    color: #ef4444;
+}
+
+.star-rating {
+    display: flex;
+    gap: 2px;
+}
+
+.star-rating i {
+    color: #fbbf24;
+    font-size: 0.7rem;
+}
+
+/* Dashboard Chart */
+.dashboard-chart {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-header span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.chart-legend {
+    display: flex;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.legend-color.primary {
+    background: var(--primary-color);
+}
+
+.legend-color.secondary {
+    background: var(--secondary-color);
+}
+
+.chart-bars {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+    height: 80px;
+    padding: 0 5px;
+}
+
+.chart-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.bar-fill {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    transition: all 0.3s ease;
+    animation: barGrow 2s ease-out forwards;
+    transform-origin: bottom;
+}
+
+.bar-fill.primary {
+    background: var(--gradient-primary);
+}
+
+.bar-fill.secondary {
+    background: var(--gradient-secondary);
+}
+
+.bar-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes dashboardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes barGrow {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+/* About Section */
+.about {
+    background: var(--bg-secondary);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+}
+
+.about-profile {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.profile-image {
+    position: sticky;
+    top: 100px;
+    position: relative;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-image img:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.profile-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--gradient-primary);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 0 0 20px 20px;
+    font-weight: 600;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.profile-image:hover .profile-overlay {
+    transform: translateY(0);
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.about-skills h3 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.skill-item {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Services Section */
+.services-container {
+    margin-top: 60px;
+}
+
+.featured-services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.featured-card {
+    padding: 40px;
+    min-height: 320px;
+}
+
+.service-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.other-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.small-card {
+    padding: 20px;
+    min-height: 150px;
+}
+
+.small-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.small-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.small-card .service-icon {
+    width: 50px;
+    height: 50px;
+}
+
+.small-card .service-icon i {
+    font-size: 1.5rem;
+}
+
+.service-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    position: relative;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.service-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.learn-more {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .learn-more {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: var(--shadow-xl);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 30px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.close {
+    color: var(--text-light);
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 30px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.modal-footer {
+    padding: 20px 30px 30px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Portfolio Section */
+.portfolio {
+    background: var(--bg-primary);
+}
+
+.portfolio-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 60px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.project-image {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(37, 99, 235, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-content {
+    padding: 30px;
+}
+
+.project-content h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.project-category {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.project-content > p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.tag:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Pricing Section */
+.pricing {
+    background: var(--bg-secondary);
+}
+
+.pricing-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 60px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.pricing-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.pricing-card.featured {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient-primary);
+    color: white;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.pricing-card h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.price {
+    margin-bottom: 30px;
+}
+
+.currency {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.amount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.period {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.features li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.features li:last-child {
+    border-bottom: none;
+}
+
+/* Testimonials Section */
+.testimonials {
+    background: var(--bg-primary);
+}
+
+.testimonials .section-title {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #2c3e50;
+}
+
+.testimonials-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 60px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.quote-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.quote-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.testimonial-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.author-avatar {
+    flex-shrink: 0;
+}
+
+.author-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+.author-info h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.author-info span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.rating {
+    display: flex;
+    gap: 2px;
+}
+
+.rating i {
+    color: #fbbf24;
+    font-size: 1rem;
+}
+
+/* Contact Section */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+}
+
+.contact-info h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.contact-methods {
+    margin-bottom: 40px;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+}
+
+.contact-method i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.contact-method a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-method a:hover {
+    color: var(--primary-color);
+}
+
+.line-qr {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 50px;
+}
+
+.line-qr h4 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.qr-code {
+    display: inline-block;
+}
+
+.qr-code img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.qr-code img:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.qr-code p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Social Media Icons */
+.social-media {
+    margin-top: 40px;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.social-media h4 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.social-icon i {
+    font-size: 1.4rem;
+    z-index: 2;
+    position: relative;
+}
+
+/* Social Media Brand Colors */
+.social-icon.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.facebook {
+    background: #1877f2;
+}
+
+.social-icon.twitter {
+    background: #1da1f2;
+}
+
+.social-icon.youtube {
+    background: #ff0000;
+}
+
+.social-icon.github {
+    background: #333333;
+}
+
+/* Hover effects with subtle animations */
+.social-icon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover::before {
+    transform: scale(1);
+}
+
+.social-icon:active {
+    transform: translateY(-1px);
+}
+
+/* Contact Form */
+.contact-form {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    background: white;
+    padding: 0 5px;
+}
+
+.form-group select:focus + label,
+.form-group select:valid + label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    background: white;
+    padding: 0 5px;
+}
+
+.form-group select {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 45px;
+}
+
+.form-group select + label {
+    z-index: 0;
+    pointer-events: none;
+}
+
+.form-group select option {
+    background: white;
+    color: var(--text-primary);
+    padding: 10px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Footer */
+.footer {
+    background: var(--text-primary);
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    color: var(--text-light);
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #374151;
+    color: var(--text-light);
+}
+
+/* Mobile Navigation */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.nav-menu.mobile-active {
+    display: flex;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .nav-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--shadow-lg);
+        border-top: 1px solid var(--border-color);
+        z-index: 999;
+    }
+    
+    .nav-menu.mobile-active {
+        display: flex;
+    }
+    
+    .nav-link {
+        font-size: 1rem;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-color);
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+    
+    .language-toggle {
+        margin-top: 15px;
+        align-self: center;
+    }
+    
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .dashboard-container {
+        width: 100%;
+        max-width: 350px;
+        padding: 20px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .stat-card {
+        padding: 15px 12px;
+    }
+    
+    .stat-number {
+        font-size: 1.4rem;
+    }
+    
+    .stat-label {
+        font-size: 0.7rem;
+    }
+    
+    .dashboard-chart {
+        padding: 15px;
+    }
+    
+    .chart-bars {
+        height: 60px;
+        gap: 6px;
+    }
+    
+    .chart-legend {
+        gap: 10px;
+    }
+    
+    .legend-item {
+        font-size: 0.7rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .about-profile {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .profile-image {
+        position: static;
+        max-width: 250px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .profile-image img {
+        width: 100%;
+        max-width: 250px;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .featured-services {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .other-services {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-card.featured {
+        transform: none;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .project-image {
+        height: 250px;
+    }
+
+    .project-content {
+        padding: 25px 20px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .testimonial-card {
+        padding: 30px 20px;
+    }
+    
+    .testimonial-author {
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .author-avatar img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .social-icons {
+        gap: 12px;
+    }
+    
+    .social-icon {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .social-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .social-media {
+        margin-bottom: 50px;
+    }
+    
+    .line-qr {
+        margin-top: 15px;
+        margin-bottom: 40px;
+    }
+    
+    .qr-code img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-links {
+        justify-content: center;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .nav-container {
+        padding: 0 15px;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .contact-form {
+        padding: 20px;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+    
+    .featured-services {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .other-services {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .featured-card {
+        padding: 30px 20px;
+        min-height: 280px;
+    }
+    
+    .small-card {
+        padding: 15px;
+        min-height: 120px;
+    }
+    
+    .service-highlights {
+        font-size: 0.8rem;
+    }
+    
+    .dashboard-container {
+        width: 100%;
+        max-width: 320px;
+        padding: 15px;
+    }
+    
+    .dashboard-header h4 {
+        font-size: 1rem;
+    }
+    
+    .dashboard-status {
+        font-size: 0.75rem;
+    }
+    
+    .stat-card {
+        padding: 12px 10px;
+        gap: 10px;
+    }
+    
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .stat-icon i {
+        font-size: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 1.2rem;
+    }
+    
+    .stat-label {
+        font-size: 0.65rem;
+    }
+    
+    .stat-trend {
+        font-size: 0.6rem;
+    }
+    
+    .dashboard-chart {
+        padding: 12px;
+    }
+    
+    .chart-header span {
+        font-size: 0.8rem;
+    }
+    
+    .chart-bars {
+        height: 50px;
+        gap: 4px;
+    }
+    
+    .bar-label {
+        font-size: 0.6rem;
+        margin-top: 6px;
+    }
+    
+    .legend-item {
+        font-size: 0.65rem;
+    }
+    
+    .social-media {
+        margin-bottom: 45px;
+    }
+    
+    .line-qr {
+        margin-top: 10px;
+        margin-bottom: 35px;
+    }
+    
+    .qr-code img {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .qr-code p {
+        font-size: 0.8rem;
+    }
+    
+    .profile-image {
+        max-width: 200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .profile-image img {
+        width: 100%;
+        max-width: 200px;
+        height: 200px;
+        object-fit: cover;
+        margin: 0 auto;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Loading animation */
+.loading {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Language transition */
+.lang-transition {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.lang-transition.fade-out {
+    opacity: 0;
+} 
+/* Admin Gallery Lightbox */
+.admin-demo-area {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-admin-demo {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-admin-demo:hover {
+    background: rgba(37, 99, 235, 0.05);
+    transform: translateY(-2px);
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 85%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: var(--shadow-xl);
+    animation: zoomIn 0.3s ease-out;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2001;
+    transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+    color: var(--primary-color);
+}
+
+.lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-prev:hover, .lightbox-next:hover {
+    background: var(--primary-color);
+}
+
+.lightbox-prev { left: 30px; }
+.lightbox-next { right: 30px; }
+
+.lightbox-counter {
+    color: white;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .lightbox-prev, .lightbox-next {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+    .lightbox-close { top: 20px; right: 20px; }
+}
+
+/* Image Loading Spinner */
+.lightbox-loader {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s ease-in-out infinite;
+    z-index: 2002;
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+#lightboxImage {
+    transition: opacity 0.3s ease;
+}
+
+/* Font display swap for FontAwesome */
+@font-face {
+    font-family: 'Font Awesome 6 Free';
+    font-display: swap;
+    src: local('Font Awesome 6 Free');
+}
+@font-face {
+    font-family: 'Font Awesome 6 Brands';
+    font-display: swap;
+    src: local('Font Awesome 6 Brands');
+}
+    </style>
+    
+    <!-- Non-blocking FontAwesome -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
 </head>
 <body>
     <!-- Navigation -->
@@ -48,13 +2035,14 @@
                     <a href="#services" class="btn btn-secondary" data-en="View Services" data-zh="查看服務">View Services</a>
                 </div>
             </div>
+
             <div class="hero-image">
                 <div class="dashboard-container">
                     <div class="dashboard-header">
-                        <h4 data-en="Business Analytics" data-zh="業務分析">Business Analytics</h4>
+                        <h4 data-en="Project Analytics" data-zh="專案分析">專案分析</h4>
                         <div class="dashboard-status">
                             <span class="status-dot active"></span>
-                            <span data-en="Live Data" data-zh="即時數據">Live Data</span>
+                            <span data-en="Live" data-zh="運行中">運行中</span>
                         </div>
                     </div>
                     
@@ -64,99 +2052,97 @@
                                 <i class="fas fa-users"></i>
                             </div>
                             <div class="stat-content">
+                                <div class="stat-label" data-en="STUDENTS" data-zh="學生人數">學生人數</div>
                                 <div class="stat-number" data-counter="150">0</div>
-                                <div class="stat-label" data-en="Happy Clients" data-zh="滿意客戶">Happy Clients</div>
                                 <div class="stat-trend positive">
                                     <i class="fas fa-arrow-up"></i>
                                     <span>+12%</span>
                                 </div>
                             </div>
                         </div>
-                        
                         <div class="stat-card">
                             <div class="stat-icon">
-                                <i class="fas fa-code"></i>
+                                <i class="fas fa-laptop-code"></i>
                             </div>
                             <div class="stat-content">
-                                <div class="stat-number" data-counter="50">0</div>
-                                <div class="stat-label" data-en="Projects Done" data-zh="完成專案">Projects Done</div>
+                                <div class="stat-label" data-en="PROJECTS" data-zh="完成專案">完成專案</div>
+                                <div class="stat-number" data-counter="45">0</div>
                                 <div class="stat-trend positive">
                                     <i class="fas fa-arrow-up"></i>
-                                    <span>+8%</span>
+                                    <span>+5%</span>
                                 </div>
                             </div>
                         </div>
-                        
                         <div class="stat-card">
-                            <div class="stat-icon">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-number" data-counter="300">0</div>
-                                <div class="stat-label" data-en="Students Trained" data-zh="培訓學生">Students Trained</div>
-                                <div class="stat-trend positive">
-                                    <i class="fas fa-arrow-up"></i>
-                                    <span>+25%</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="stat-card">
-                            <div class="stat-icon">
+                            <div class="stat-icon" style="background: var(--gradient-secondary);">
                                 <i class="fas fa-star"></i>
                             </div>
                             <div class="stat-content">
+                                <div class="stat-label" data-en="RATING" data-zh="客戶評分">客戶評分</div>
                                 <div class="stat-number">4.9</div>
-                                <div class="stat-label" data-en="Rating" data-zh="評分">Rating</div>
                                 <div class="star-rating">
                                     <i class="fas fa-star"></i>
                                     <i class="fas fa-star"></i>
                                     <i class="fas fa-star"></i>
                                     <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--gradient-secondary);">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label" data-en="HOURS" data-zh="教學時數">教學時數</div>
+                                <div class="stat-number" data-counter="1200">0</div>
+                                <div class="stat-trend positive">
+                                    <i class="fas fa-plus"></i>
+                                    <span>240</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="dashboard-chart">
                         <div class="chart-header">
-                            <span data-en="Monthly Growth" data-zh="月度增長">Monthly Growth</span>
+                            <span data-en="Weekly Progress" data-zh="每週進度">每週進度</span>
                             <div class="chart-legend">
                                 <div class="legend-item">
-                                    <div class="legend-color primary"></div>
-                                    <span data-en="Projects" data-zh="專案">Projects</span>
+                                    <span class="legend-color primary"></span>
+                                    <span data-en="Code" data-zh="程式">程式</span>
                                 </div>
                                 <div class="legend-item">
-                                    <div class="legend-color secondary"></div>
-                                    <span data-en="Students" data-zh="學生">Students</span>
+                                    <span class="legend-color secondary"></span>
+                                    <span data-en="Design" data-zh="設計">設計</span>
                                 </div>
                             </div>
                         </div>
                         <div class="chart-bars">
                             <div class="chart-bar">
-                                <div class="bar-fill primary" style="height: 60%"></div>
-                                <span class="bar-label">Jan</span>
+                                <div class="bar-fill primary" style="height: 60%;"></div>
+                                <div class="bar-fill secondary" style="height: 30%;"></div>
+                                <span class="bar-label">Mon</span>
                             </div>
                             <div class="chart-bar">
-                                <div class="bar-fill secondary" style="height: 75%"></div>
-                                <span class="bar-label">Feb</span>
+                                <div class="bar-fill primary" style="height: 45%;"></div>
+                                <div class="bar-fill secondary" style="height: 40%;"></div>
+                                <span class="bar-label">Tue</span>
                             </div>
                             <div class="chart-bar">
-                                <div class="bar-fill primary" style="height: 85%"></div>
-                                <span class="bar-label">Mar</span>
+                                <div class="bar-fill primary" style="height: 75%;"></div>
+                                <div class="bar-fill secondary" style="height: 20%;"></div>
+                                <span class="bar-label">Wed</span>
                             </div>
                             <div class="chart-bar">
-                                <div class="bar-fill secondary" style="height: 70%"></div>
-                                <span class="bar-label">Apr</span>
+                                <div class="bar-fill primary" style="height: 50%;"></div>
+                                <div class="bar-fill secondary" style="height: 45%;"></div>
+                                <span class="bar-label">Thu</span>
                             </div>
                             <div class="chart-bar">
-                                <div class="bar-fill primary" style="height: 90%"></div>
-                                <span class="bar-label">May</span>
-                            </div>
-                            <div class="chart-bar">
-                                <div class="bar-fill secondary" style="height: 95%"></div>
-                                <span class="bar-label">Jun</span>
+                                <div class="bar-fill primary" style="height: 85%;"></div>
+                                <div class="bar-fill secondary" style="height: 15%;"></div>
+                                <span class="bar-label">Fri</span>
                             </div>
                         </div>
                     </div>
@@ -168,34 +2154,36 @@
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title" data-en="About Mark" data-zh="關於 Mark">About Mark</h2>
+            <h2 class="section-title" data-en="Meet Mark" data-zh="關於 Mark">Meet Mark</h2>
             <div class="about-content">
                 <div class="about-profile">
                     <div class="profile-image">
-                        <img src="mark.JPG" alt="Mark - Software Engineer" onerror="this.src='https://via.placeholder.com/300x300/2563eb/ffffff?text=Mark'" />
-
+                        <img src="mark.JPG" alt="Mark - Software Engineer" fetchpriority="high" onerror="this.src='https://via.placeholder.com/300x300/2563eb/ffffff?text=Mark'" />
+                        <div class="profile-overlay">
+                            <span>Mark - Lead Engineer</span>
+                        </div>
                     </div>
                     <div class="about-text">
-                        <p data-en="With a strong foundation from Carnegie Mellon University and professional experience at leading tech companies like Microsoft, Mark specializes in creating innovative software solutions that drive business success." data-zh="擁有卡內基美隆大學的堅實基礎和在微軟等領先科技公司的專業經驗，Mark 專精於創造推動業務成功的創新軟體解決方案。">
-                            With a strong foundation from Carnegie Mellon University and professional experience at leading tech companies like Microsoft, Mark specializes in creating innovative software solutions that drive business success.
+                        <p data-en="With over a decade of experience in software engineering, including roles at Microsoft and Chainalysis, Mark brings enterprise-level expertise to every project." data-zh="擁有超過十年的軟體工程經驗，曾在微軟和 Chainalysis 擔任職務，Mark 為每個專案帶來企業級的專業知識。">
+                            With over a decade of experience in software engineering, including roles at Microsoft and Chainalysis, Mark brings enterprise-level expertise to every project.
                         </p>
-                        <p data-en="During his time at Microsoft, Mark worked on large-scale distributed systems and gained deep expertise in enterprise-grade software development. His passion extends beyond coding to education, having taught through the TEALS Program and volunteering at the Pacific Science Center." data-zh="在微軟工作期間，Mark 參與大規模分散式系統開發，並在企業級軟體開發方面獲得深度專業知識。Mark 的熱情不僅限於編程，還延伸到教育領域，曾透過 TEALS 計畫教學並在太平洋科學中心擔任志工。">
-                            During his time at Microsoft, Mark worked on large-scale distributed systems and gained deep expertise in enterprise-grade software development. His passion extends beyond coding to education, having taught through the TEALS Program and volunteering at the Pacific Science Center.
+                        <p data-en="He holds a Master's degree in Information Security from Carnegie Mellon University and is passionate about building secure, scalable, and user-friendly digital solutions." data-zh="他擁有卡內基梅隆大學資訊安全碩士學位，熱衷於打造安全、可擴展且易於使用的數位解決方案。">
+                            He holds a Master's degree in Information Security from Carnegie Mellon University and is passionate about building secure, scalable, and user-friendly digital solutions.
                         </p>
-                        <p data-en="Mark believes in making technology accessible and empowering others through knowledge sharing, combining his industry experience with a genuine passion for teaching and mentoring." data-zh="Mark 相信讓技術變得易於使用，並透過知識分享賦能他人，結合其行業經驗與對教學和指導的真誠熱忱。">
-                            Mark believes in making technology accessible and empowering others through knowledge sharing, combining his industry experience with a genuine passion for teaching and mentoring.
+                        <p data-en="When he's not coding, Mark enjoys teaching AI to students and playing tennis." data-zh="不寫程式時，Mark 喜歡教導學生 AI 並打網球。">
+                            When he's not coding, Mark enjoys teaching AI to students and playing tennis.
                         </p>
                     </div>
                 </div>
                 <div class="about-skills">
-                    <h3 data-en="Technical Expertise" data-zh="技術專長">Technical Expertise</h3>
+                    <h3 data-en="Core Expertise" data-zh="核心專業">Core Expertise</h3>
                     <div class="skills-grid">
-                        <div class="skill-item" data-en="Web Development" data-zh="網站開發">Web Development</div>
-                        <div class="skill-item" data-en="Database Design" data-zh="資料庫設計">Database Design</div>
-                        <div class="skill-item" data-en="Data Analysis" data-zh="資料分析">Data Analysis</div>
-                        <div class="skill-item" data-en="AI/ML Solutions" data-zh="AI/ML 解決方案">AI/ML Solutions</div>
-                        <div class="skill-item" data-en="System Architecture" data-zh="系統架構">System Architecture</div>
-                        <div class="skill-item" data-en="Tech Education" data-zh="科技教育">Tech Education</div>
+                        <div class="skill-item">Full-Stack Development</div>
+                        <div class="skill-item">Database Architecture</div>
+                        <div class="skill-item">Data Analytics</div>
+                        <div class="skill-item">AI & Machine Learning</div>
+                        <div class="skill-item">Cybersecurity</div>
+                        <div class="skill-item">Tech Consulting</div>
                     </div>
                 </div>
             </div>
@@ -205,46 +2193,45 @@
     <!-- Services Section -->
     <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title" data-en="Services" data-zh="服務項目">Services</h2>
+            <h2 class="section-title" data-en="Professional Services" data-zh="專業服務">Professional Services</h2>
             <div class="services-container">
-                <!-- Featured Services -->
                 <div class="featured-services">
+                    <div class="service-card featured-card" onclick="openServiceModal('webdev')">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 data-en="🌐 Web Development" data-zh="🌐 網站開發">🌐 網站開發</h3>
+                        <p data-en="Custom websites built for performance" data-zh="為效能而生的客製化網站">為效能而生的客製化網站</p>
+                        <div class="service-highlights">
+                            <span data-en="✓ High Performance Build" data-zh="✓ 高效能建置">✓ 高效能建置</span>
+                            <span data-en="✓ Full SEO Optimization" data-zh="✓ 完整 SEO 優化">✓ 完整 SEO 優化</span>
+                            <span data-en="✓ LINE Integration" data-zh="✓ LINE 整合">✓ LINE 整合</span>
+                        </div>
+                        <div class="learn-more" data-en="Learn More →" data-zh="了解更多 →">Learn More →</div>
+                    </div>
+                    
                     <div class="service-card featured-card" onclick="openServiceModal('education')">
                         <div class="service-icon">
                             <i class="fas fa-graduation-cap"></i>
                         </div>
                         <h3 data-en="🎓 Tech Education" data-zh="🎓 科技教育">🎓 科技教育</h3>
-                        <p data-en="AI bootcamps for kids, parent-child coding sessions, and school workshops. Small classes with hands-on projects." data-zh="兒童 AI 訓練營、親子編程課程、學校工作坊。小班制實作專案教學。">
-                            兒童 AI 訓練營、親子編程課程、學校工作坊。小班制實作專案教學。
-                        </p>
+                        <p data-en="Empowering the next generation" data-zh="賦能下一代">賦能下一代</p>
                         <div class="service-highlights">
-                            <span data-en="• AI Applications" data-zh="• AI 應用">• AI 應用</span>
-                            <span data-en="• Python & Scratch" data-zh="• Python & Scratch">• Python & Scratch</span>
-                            <span data-en="• Web Development" data-zh="• 網站開發">• 網站開發</span>
+                            <span data-en="✓ AI Bootcamps" data-zh="✓ AI 訓練營">✓ AI 訓練營</span>
+                            <span data-en="✓ Python Workshops" data-zh="✓ Python 工作坊">✓ Python 工作坊</span>
+                            <span data-en="✓ Parent-Child Coding" data-zh="✓ 親子程式課">✓ 親子程式課</span>
                         </div>
-                        <div class="learn-more" data-en="Click to learn more" data-zh="點擊了解更多">點擊了解更多</div>
-                    </div>
-                    
-                    <div class="service-card featured-card" onclick="openServiceModal('webdev')">
-                        <div class="service-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h3 data-en="🌐 Web Development" data-zh="🌐 網站開發">🌐 網站開發</h3>
-                        <p data-en="Beautiful one-page websites with continuous scrolling. Mobile-friendly design that integrates with your existing business channels like LINE official accounts." data-zh="美觀的單頁網站，無間斷滾動體驗。手機友善設計，可整合您現有的商務管道如 LINE 官方帳號。">
-                            美觀的單頁網站，無間斷滾動體驗。手機友善設計，可整合您現有的商務管道如 LINE 官方帳號。
-                        </p>
-                        <div class="learn-more" data-en="Click to learn more" data-zh="點擊了解更多">點擊了解更多</div>
+                        <div class="learn-more" data-en="Learn More →" data-zh="了解更多 →">Learn More →</div>
                     </div>
                 </div>
                 
-                <!-- Other Services -->
                 <div class="other-services">
                     <div class="service-card small-card" onclick="openServiceModal('database')">
                         <div class="service-icon">
                             <i class="fas fa-database"></i>
                         </div>
-                        <h4 data-en="💾 Database Solutions" data-zh="💾 資料庫解決方案">💾 資料庫解決方案</h4>
-                        <p data-en="Smart data storage solutions" data-zh="智慧資料儲存解決方案">智慧資料儲存解決方案</p>
+                        <h4 data-en="🗄️ Customer Databases" data-zh="🗄️ 客戶資料庫">🗄️ 客戶資料庫</h4>
+                        <p data-en="Secure, scalable data storage" data-zh="安全、可擴展的資料存儲">安全、可擴展的資料存儲</p>
                     </div>
                     
                     <div class="service-card small-card" onclick="openServiceModal('analysis')">
@@ -287,7 +2274,7 @@
                 <!-- Project 1: Moreway Cafe -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="Moreway coffee.png" alt="Moreway Cafe Website" />
+                        <img src="Moreway coffee.png" alt="Moreway Cafe Website" loading="lazy" />
                         <div class="project-overlay">
                             <a href="https://moreway-cafe.de.r.appspot.com/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
                         </div>
@@ -312,7 +2299,7 @@
                 <!-- Project 2: Matchpoint -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="Matchpoint.png" alt="Matchpoint Tennis App" />
+                        <img src="Matchpoint.png" alt="Matchpoint Tennis App" loading="lazy" />
                         <div class="project-overlay">
                             <a href="https://balamark.github.io/Matchpoint/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
                         </div>
@@ -334,29 +2321,29 @@
                 <!-- Project 3: Twogether Couples App -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="Twogether.png" alt="Twogether Couples App" />
+                        <img src="Twogether.png" alt="Twogether Couples App" loading="lazy" />
                         <div class="project-overlay">
-                            <a href="https://twogether-couples-app.de.r.appspot.com/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
+                            <a href="https://twogether-82607.web.app/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 data-en="Twogether Couples App" data-zh="Twogether 情侶應用程式">Twogether Couples App</h3>
-                        <p class="project-category" data-en="Web Application • Social" data-zh="網路應用程式 • 社交">Web Application • Social</p>
-                        <p data-en="An interactive web application designed for couples to strengthen their relationship through shared activities, memory keeping, and communication tools. Features include shared calendars, photo albums, and relationship milestones tracking." data-zh="為情侶設計的互動網路應用程式，通過共享活動、保存記憶和溝通工具來加強關係。功能包括共享日曆、相簿和關係里程碑追蹤。">
-                            An interactive web application designed for couples to strengthen their relationship through shared activities, memory keeping, and communication tools. Features include shared calendars, photo albums, and relationship milestones tracking.
+                        <h3 data-en="Twogether" data-zh="Twogether">Twogether</h3>
+                        <p class="project-category" data-en="Web Application • Personal" data-zh="網路應用程式 • 個人">Web Application • Personal</p>
+                        <p data-en="A private app for couples to track their relationship milestones, share a calendar, and play intimacy-building games." data-zh="為情侶設計的私人應用程式，用於追踪感情里程碑、共享日曆並玩親密度建立遊戲。">
+                            A private app for couples to track their relationship milestones, share a calendar, and play intimacy-building games.
                         </p>
                         <div class="project-tags">
-                            <span class="tag">Full Stack</span>
-                            <span class="tag">Database</span>
-                            <span class="tag">User Auth</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">Interactive</span>
+                            <span class="tag">Privacy Focused</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 4: Gift Drawing App -->
+                <!-- Project 4: Gift Drawing Tool -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="gift drawing tool.png" alt="Gift Drawing App" />
+                        <img src="gift drawing tool.png" alt="Gift Drawing App" loading="lazy" />
                         <div class="project-overlay">
                             <a href="https://studio--studio-s1ksa.us-central1.hosted.app/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
                         </div>
@@ -378,7 +2365,7 @@
                 <!-- Project 5: Vegas Flooring Outlet -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="vegas flooring outlet.png" alt="Vegas Flooring Outlet Website" />
+                        <img src="vegas flooring outlet.png" alt="Vegas Flooring Outlet Website" loading="lazy" />
                         <div class="project-overlay">
                             <a href="https://vegasflooringoutlet.wl.r.appspot.com/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
                         </div>
@@ -403,7 +2390,7 @@
                 <!-- Project 6: Bakery -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="bakery.png" alt="Bakery Website" />
+                        <img src="bakery.png" alt="Bakery Website" loading="lazy" />
                         <div class="project-overlay">
                             <a href="https://chuantung-bakery.de.r.appspot.com/" target="_blank" class="btn btn-primary" data-en="Visit Site" data-zh="訪問網站">Visit Site</a>
                         </div>
@@ -437,54 +2424,51 @@
             </p>
             <div class="pricing-grid">
                 <div class="pricing-card">
-                    <h3 data-en="Basic" data-zh="基本方案">基本方案</h3>
+                    <h3 data-en="Starter" data-zh="入門版">Starter</h3>
                     <div class="price">
                         <span class="currency">NT$</span>
-                        <span class="amount">1,800</span>
-                        <span class="period" data-en="/month" data-zh="/月">/month</span>
+                        <span class="amount">19,900</span>
+                        <span class="period" data-en="/project" data-zh="/專案">/專案</span>
                     </div>
                     <ul class="features">
-                        <li data-en="🎨 Professional one-page website" data-zh="🎨 專業單頁網站">🎨 專業單頁網站</li>
-                        <li data-en="📱 Mobile-friendly design" data-zh="📱 手機友善設計">📱 手機友善設計</li>
-                        <li data-en="📝 1 content update/month" data-zh="📝 每月 1 次內容更新">📝 每月 1 次內容更新</li>
-                        <li data-en="📧 Email support" data-zh="📧 電子郵件支援">📧 電子郵件支援</li>
+                        <li data-en="Professional One-Page Website" data-zh="專業單頁網站">Professional One-Page Website</li>
+                        <li data-en="Full SEO Setup" data-zh="完整 SEO 設定">Full SEO Setup</li>
+                        <li data-en="LINE Chat Integration" data-zh="LINE 對話整合">LINE Chat Integration</li>
+                        <li data-en="Basic Maintenance" data-zh="基礎維護">Basic Maintenance</li>
                     </ul>
-                    <a href="#contact" class="btn btn-outline" data-en="Get Started" data-zh="開始使用">開始使用</a>
+                    <a href="#contact" class="btn btn-outline" data-en="Choose Plan" data-zh="選擇方案">Choose Plan</a>
                 </div>
-                
+
                 <div class="pricing-card featured">
-                    <div class="popular-badge" data-en="Most Popular" data-zh="最受歡迎">最受歡迎</div>
-                    <h3 data-en="Professional" data-zh="專業方案">專業方案</h3>
+                    <div class="popular-badge" data-en="MOST POPULAR" data-zh="最受歡迎">MOST POPULAR</div>
+                    <h3 data-en="Professional" data-zh="專業版">Professional</h3>
                     <div class="price">
                         <span class="currency">NT$</span>
-                        <span class="amount">3,600</span>
-                        <span class="period" data-en="/month" data-zh="/月">/month</span>
+                        <span class="amount">49,900</span>
+                        <span class="period" data-en="/project" data-zh="/專案">/專案</span>
                     </div>
                     <ul class="features">
-                        <li data-en="🚀 Advanced website with database" data-zh="🚀 進階網站含資料庫">🚀 進階網站含資料庫</li>
-                        <li data-en="💾 Database setup & management" data-zh="💾 資料庫設置與管理">💾 資料庫設置與管理</li>
-                        <li data-en="📊 Data analysis & reporting" data-zh="📊 資料分析與報表">📊 資料分析與報表</li>
-                        <li data-en="📝 3 content updates/month" data-zh="📝 每月 3 次內容更新">📝 每月 3 次內容更新</li>
-                        <li data-en="⚡ Priority support" data-zh="⚡ 優先支援">⚡ 優先支援</li>
-                        <li data-en="💬 Monthly consultations" data-zh="💬 每月諮詢">💬 每月諮詢</li>
+                        <li data-en="Everything in Starter" data-zh="包含入門版所有功能">Everything in Starter</li>
+                        <li data-en="E-commerce Integration" data-zh="電子商務整合">E-commerce Integration</li>
+                        <li data-en="Advanced Dashboard" data-zh="進階數據儀表板">Advanced Dashboard</li>
+                        <li data-en="Custom Form Builder" data-zh="客製化表單系統">Custom Form Builder</li>
                     </ul>
-                    <a href="#contact" class="btn btn-primary" data-en="Get Started" data-zh="開始使用">開始使用</a>
+                    <a href="#contact" class="btn btn-primary" data-en="Choose Plan" data-zh="選擇方案">Choose Plan</a>
                 </div>
-                
+
                 <div class="pricing-card">
-                    <h3 data-en="Enterprise" data-zh="企業方案">企業方案</h3>
+                    <h3 data-en="Enterprise" data-zh="企業版">Enterprise</h3>
                     <div class="price">
-                        <span class="amount" data-en="Custom" data-zh="客製價格">客製價格</span>
+                        <span class="currency" data-en="From " data-zh="起價 ">From </span>
+                        <span class="amount">Custom</span>
                     </div>
                     <ul class="features">
-                        <li data-en="🏢 Large-scale applications" data-zh="🏢 大型應用程式">🏢 大型應用程式</li>
-                        <li data-en="🤖 AI/ML integration" data-zh="🤖 AI/ML 整合">🤖 AI/ML 整合</li>
-                        <li data-en="👥 Team training & workshops" data-zh="👥 團隊培訓與工作坊">👥 團隊培訓與工作坊</li>
-                        <li data-en="🔄 Unlimited content updates" data-zh="🔄 無限次內容更新">🔄 無限次內容更新</li>
-                        <li data-en="🌟 24/7 support" data-zh="🌟 24/7 支援">🌟 24/7 支援</li>
-                        <li data-en="💼 Dedicated consultation" data-zh="💼 專屬諮詢">💼 專屬諮詢</li>
+                        <li data-en="Multi-Page Application" data-zh="多頁面應用程式">Multi-Page Application</li>
+                        <li data-en="AI/ML Integration" data-zh="AI/ML 技術整合">AI/ML 技術整合</li>
+                        <li data-en="Custom Database Design" data-zh="客製化資料庫設計">Custom Database Design</li>
+                        <li data-en="24/7 Priority Support" data-zh="24/7 優先支援">24/7 Priority Support</li>
                     </ul>
-                    <a href="#contact" class="btn btn-outline" data-en="Contact Us" data-zh="聯絡我們">聯絡我們</a>
+                    <a href="#contact" class="btn btn-outline" data-en="Contact Us" data-zh="聯絡我們">Contact Us</a>
                 </div>
             </div>
         </div>
@@ -493,9 +2477,10 @@
     <!-- Testimonials Section -->
     <section id="testimonials" class="testimonials">
         <div class="container">
-            <h2 class="section-title" data-en="Client Testimonials" data-zh="客戶推薦">Client Testimonials</h2>
-            <p class="testimonials-subtitle" data-en="What our clients say about working with Little Mountain Studio" data-zh="客戶對阿山工作室的評價">What our clients say about working with Little Mountain Studio</p>
-            
+            <h2 class="section-title" data-en="What People Say" data-zh="客戶好評">What People Say</h2>
+            <p class="testimonials-subtitle" data-en="Trusted by businesses and educational institutions" data-zh="深受企業與教育機構信任">
+                Trusted by businesses and educational institutions
+            </p>
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="testimonial-content">
@@ -508,7 +2493,7 @@
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">
-                            <img src="lisalee.jpg" alt="Lisa Lee" />
+                            <img src="lisalee.jpg" alt="Lisa Lee" loading="lazy" />
                         </div>
                         <div class="author-info">
                             <h4 data-en="Lisa Lee" data-zh="李莉莎">Lisa Lee</h4>
@@ -535,7 +2520,7 @@
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">
-                            <img src="moreway-coffee.JPG" alt="Moreway cafe" />
+                            <img src="moreway-coffee.JPG" alt="Moreway cafe" loading="lazy" />
                         </div>
                         <div class="author-info">
                             <h4 data-en="Moreway cafe" data-zh="摩威咖啡">摩威咖啡</h4>
@@ -562,38 +2547,11 @@
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">
-                            <img src="jameswang.jpg" alt="James Wang" />
+                            <img src="jameswang.jpg" alt="James Wang" loading="lazy" />
                         </div>
                         <div class="author-info">
-                            <h4 data-en="James Wang" data-zh="王詹姆斯">James Wang</h4>
-                            <span data-en="CEO, James Wang Architect" data-zh="王詹姆斯建築師">CEO, James Wang Architect</span>
-                        </div>
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <div class="quote-icon">
-                            <i class="fas fa-quote-left"></i>
-                        </div>
-                        <p data-en="Working with Little Mountain Studio was the best decision we made for our nonprofit. Mark understood our budget constraints and delivered a beautiful, functional website that perfectly represents our mission. The subscription model makes it affordable for us to maintain." data-zh="與阿山工作室合作是我們非營利組織做出的最佳決定。Mark 理解我們的預算限制，為我們打造了一個美麗、功能完整的網站，完美地展現了我們的使命。訂閱制模式讓我們能夠負擔得起維護費用。">
-                            Working with Little Mountain Studio was the best decision we made for our nonprofit. Mark understood our budget constraints and delivered a beautiful, functional website that perfectly represents our mission. The subscription model makes it affordable for us to maintain.
-                        </p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">
-                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&crop=face" alt="Maria Rodriguez" />
-                        </div>
-                        <div class="author-info">
-                            <h4 data-en="Maria Rodriguez" data-zh="瑪麗亞·羅德里格斯">Maria Rodriguez</h4>
-                            <span data-en="Director, Community Care Foundation" data-zh="社區關懷基金會主任">Director, Community Care Foundation</span>
+                            <h4 data-en="James Wang" data-zh="王健美">James Wang</h4>
+                            <span data-en="Founder, TechKids" data-zh="TechKids 創辦人">TechKids 創辦人</span>
                         </div>
                         <div class="rating">
                             <i class="fas fa-star"></i>
@@ -611,61 +2569,61 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title" data-en="Get In Touch" data-zh="聯絡我們">Get In Touch</h2>
+            <h2 class="section-title" data-en="Get in Touch" data-zh="聯絡我們">Get in Touch</h2>
             <div class="contact-content">
                 <div class="contact-info">
-                    <h3 data-en="Let's Start Your Project" data-zh="讓我們開始您的專案">Let's Start Your Project</h3>
-                    <p data-en="Ready to transform your ideas into reality? Contact me today for a free consultation." data-zh="準備將您的想法轉化為現實嗎？今天就聯絡我進行免費諮詢。">
-                        Ready to transform your ideas into reality? Contact me today for a free consultation.
+                    <h3 data-en="Start Your Digital Journey" data-zh="開啟您的數位之旅">開啟您的數位之旅</h3>
+                    <p data-en="Ready to build something amazing? Whether you need a website, data solution, or AI training, we're here to help." data-zh="準備好打造令人驚豔的作品了嗎？無論您需要網站、資料解決方案或 AI 培訓，我們都能為您提供協助。">
+                        Ready to build something amazing? Whether you need a website, data solution, or AI training, we're here to help.
                     </p>
                     
                     <div class="contact-methods">
                         <div class="contact-method">
                             <i class="fas fa-envelope"></i>
-                            <span>julianshanshan@gmail.com</span>
+                            <a href="mailto:mark@littlemountain.studio">mark@littlemountain.studio</a>
                         </div>
                         <div class="contact-method">
                             <i class="fas fa-phone"></i>
-                            <span>0979-156-714 / 650-937-9502</span>
+                            <span>+886 912-345-678</span>
                         </div>
                         <div class="contact-method">
-                            <i class="fab fa-linkedin"></i>
-                            <a href="https://www.linkedin.com/in/ting-an-w-39352934/" target="_blank" data-en="LinkedIn Profile" data-zh="LinkedIn 檔案">LinkedIn Profile</a>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-en="Taipei, Taiwan" data-zh="台灣 台北">Taipei, Taiwan</span>
                         </div>
                     </div>
-                    
+
+                    <div class="line-qr">
+                        <h4 data-en="Connect on LINE" data-zh="透過 LINE 聯絡">透過 LINE 聯絡</h4>
+                        <div class="qr-code">
+                            <img src="LittleMountainLineQR.PNG" alt="LINE QR Code" loading="lazy" />
+                            <p data-en="Scan to Chat" data-zh="掃描開始對話">Scan to Chat</p>
+                        </div>
+                    </div>
+
                     <div class="social-media">
-                        <h4 data-en="Follow Us" data-zh="追蹤我們">Follow Us</h4>
+                        <h4 data-en="Follow Our Journey" data-zh="關注我們">關注我們</h4>
                         <div class="social-icons">
-                            <a href="https://www.instagram.com/mountain_studio_shan/" target="_blank" class="social-icon instagram" aria-label="Instagram">
+                            <a href="#" class="social-icon instagram">
                                 <i class="fab fa-instagram"></i>
                             </a>
-                            <a href="https://www.facebook.com/your-page" target="_blank" class="social-icon facebook" aria-label="Facebook">
+                            <a href="#" class="social-icon facebook">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
-                            <a href="https://twitter.com/your-handle" target="_blank" class="social-icon twitter" aria-label="Twitter">
+                            <a href="#" class="social-icon twitter">
                                 <i class="fab fa-twitter"></i>
                             </a>
-                            <a href="https://www.youtube.com/@your-channel" target="_blank" class="social-icon youtube" aria-label="YouTube">
+                            <a href="#" class="social-icon youtube">
                                 <i class="fab fa-youtube"></i>
                             </a>
-                            <a href="https://github.com/your-username" target="_blank" class="social-icon github" aria-label="GitHub">
+                            <a href="https://github.com/balamark" target="_blank" class="social-icon github">
                                 <i class="fab fa-github"></i>
                             </a>
                         </div>
                     </div>
-                    
-                    <div class="line-qr">
-                        <h4 data-en="Connect via LINE" data-zh="透過 LINE 聯絡">Connect via LINE</h4>
-                        <div class="qr-code">
-                            <img src="LittleMountainLineQR.PNG" alt="LINE QR Code" />
-                            <p data-en="Scan to add me on LINE" data-zh="掃描加入 LINE">Scan to add me on LINE</p>
-                        </div>
-                    </div>
                 </div>
-                
-                <div class="contact-form">
-                    <form id="contactForm">
+
+                <div class="contact-form-container">
+                    <form id="contactForm" class="contact-form">
                         <div class="form-group">
                             <input type="text" id="name" name="name" required>
                             <label for="name" data-en="Your Name" data-zh="您的姓名">Your Name</label>
@@ -676,21 +2634,19 @@
                         </div>
                         <div class="form-group">
                             <select id="service" name="service" required>
-                                <option value="" data-en="Select a service" data-zh="選擇服務">Select a service</option>
-                                <option value="web" data-en="Web Development" data-zh="網站開發">Web Development</option>
-                                <option value="database" data-en="Database Solutions" data-zh="資料庫解決方案">Database Solutions</option>
-                                <option value="analysis" data-en="Data Analysis" data-zh="資料分析">Data Analysis</option>
-                                <option value="ai" data-en="AI Bootcamp for Students" data-zh="學生 AI 訓練營">AI Bootcamp for Students</option>
+                                <option value="" disabled selected></option>
+                                <option value="webdev" data-en="Web Development" data-zh="網站開發">Web Development</option>
                                 <option value="education" data-en="Tech Education" data-zh="科技教育">Tech Education</option>
-                                <option value="consulting" data-en="Tech Consulting" data-zh="科技顧問">Tech Consulting</option>
+                                <option value="database" data-en="Database Solution" data-zh="資料庫解決方案">Database Solution</option>
+                                <option value="consulting" data-en="Tech Consulting" data-zh="技術顧問">Tech Consulting</option>
                             </select>
-                            <label for="service" data-en="Service Needed" data-zh="需要的服務">Service Needed</label>
+                            <label for="service" data-en="Interested Service" data-zh="感興趣的服務">Interested Service</label>
                         </div>
                         <div class="form-group">
                             <textarea id="message" name="message" required></textarea>
-                            <label for="message" data-en="Project Details" data-zh="專案詳情">Project Details</label>
+                            <label for="message" data-en="Your Message" data-zh="您的訊息">Your Message</label>
                         </div>
-                        <button type="submit" class="btn btn-primary" data-en="Send Message" data-zh="發送訊息">Send Message</button>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-en="Send Message" data-zh="發送訊息">Send Message</button>
                     </form>
                 </div>
             </div>
@@ -716,6 +2672,7 @@
     <!-- Admin Gallery Lightbox -->
     <div id="adminLightbox" class="lightbox">
         <span class="lightbox-close">&times;</span>
+        <div class="lightbox-loader"></div>
         <div class="lightbox-content">
             <img id="lightboxImage" src="" alt="Admin Screenshot">
             <div class="lightbox-counter">Image 1 of 1</div>
@@ -749,4 +2706,4 @@
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>

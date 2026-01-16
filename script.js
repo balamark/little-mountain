@@ -1028,14 +1028,21 @@ function openAdminGallery(projectId, event) {
 function updateLightboxImage() {
     const img = document.getElementById('lightboxImage');
     const counter = document.querySelector('.lightbox-counter');
+    const loader = document.querySelector('.lightbox-loader');
     
     if (img) {
         img.style.opacity = '0';
-        setTimeout(() => {
+        if (loader) loader.style.display = 'block';
+        
+        // Preload image
+        const tempImg = new Image();
+        tempImg.onload = () => {
             img.src = currentProjectScreenshots[currentScreenshotIndex];
             img.style.opacity = '1';
+            if (loader) loader.style.display = 'none';
             if (counter) counter.textContent = `Image ${currentScreenshotIndex + 1} of ${currentProjectScreenshots.length}`;
-        }, 150);
+        };
+        tempImg.src = currentProjectScreenshots[currentScreenshotIndex];
     }
 }
 
